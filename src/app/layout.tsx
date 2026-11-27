@@ -21,6 +21,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  // Base para as URLs absolutas de Open Graph (capas dos projetos).
+  metadataBase: new URL("https://murilovaliati.com.br"),
   title: "Murilo Valiati | Portfólio",
   description: "Portfólio pessoal de Murilo Valiati.",
   appleWebApp: {

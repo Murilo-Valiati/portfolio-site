@@ -49,6 +49,7 @@ const VAZIO: Rascunho = {
   galeria: [],
   destaque: false,
   publicado: false,
+  dadosFicticios: false,
 };
 
 function paraRascunho(p: Projeto): Rascunho {
@@ -486,6 +487,14 @@ export default function AdminProjetosPage() {
                   onChange={(e) => campo("destaque", e.target.checked)}
                 />
                 Destaque
+              </label>
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={rascunho.dadosFicticios}
+                  onChange={(e) => campo("dadosFicticios", e.target.checked)}
+                />
+                Demo com dados fictícios (sem link nem iframe do sistema real)
               </label>
             </div>
 

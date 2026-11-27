@@ -34,6 +34,8 @@ export interface Projeto {
   ordem: number;
   destaque: boolean;
   publicado: boolean;
+  /** Demo montada com dados fictícios: nunca vira link nem iframe do sistema real. */
+  dadosFicticios: boolean;
   criadoEm: string;
   atualizadoEm: string;
 }
@@ -46,6 +48,8 @@ export type ProjetoEntrada = Omit<
 
 interface Arquivo {
   projetos: Projeto[];
+  /** Lotes de projetos iniciais já aplicados (não reaplica se forem apagados). */
+  sementes?: string[];
 }
 
 const DATA_DIR = process.env.CONTENT_DATA_DIR || path.join(process.cwd(), ".data");
@@ -99,6 +103,14 @@ export function sanitizarProjeto(
     ? (b.demoTipo as TipoDemo)
     : "link";
 
+  // Sistema real com dados sensíveis: a demo só pode ser vídeo ou imagens.
+  const dadosFicticios = b.dadosFicticios === true;
+  const tipoFinal: TipoDemo =
+    dadosFicticios && (demoTipo === "iframe" || demoTipo === "link")
+      ? "imagens"
+      : demoTipo;
+  const demoUrl = dadosFicticios && tipoFinal !== "video" ? "" : texto(b.demoUrl, 500);
+
   return {
     ok: true,
     dados: {
@@ -110,13 +122,14 @@ export function sanitizarProjeto(
       stack: lista(b.stack, 20, 40),
       aprendizados: texto(b.aprendizados, 4000),
       status,
-      demoTipo,
-      demoUrl: texto(b.demoUrl, 500),
-      codigoUrl: texto(b.codigoUrl, 500),
+      demoTipo: tipoFinal,
+      demoUrl,
+      codigoUrl: dadosFicticios ? "" : texto(b.codigoUrl, 500),
       capa: texto(b.capa, 500),
       galeria: lista(b.galeria, 12, 500),
       destaque: b.destaque === true,
       publicado: b.publicado === true,
+      dadosFicticios,
     },
   };
 }
@@ -162,6 +175,7 @@ async function semear(): Promise<Arquivo> {
       ordem: i,
       destaque: false,
       publicado: true,
+      dadosFicticios: false,
       criadoEm: agora,
       atualizadoEm: agora,
     };
@@ -172,10 +186,121 @@ async function semear(): Promise<Arquivo> {
   return arquivo;
 }
 
+const SEMENTE_INICIAIS = "iniciais-2026-11";
+
+/**
+ * Projetos iniciais do portfólio, cadastrados como RASCUNHO para o dono
+ * revisar os textos antes de publicar. Roda uma única vez (marcada em
+ * `sementes`); apagar um deles no painel não o traz de volta.
+ */
+const INICIAIS: (Pick<ProjetoEntrada, "slug" | "titulo" | "resumo" | "stack"> &
+  Partial<ProjetoEntrada>)[] = [
+  {
+    slug: "brasa",
+    titulo: "Brasa",
+    resumo:
+      "Idle RPG de navegador em JavaScript puro, com save na nuvem pelo Firebase.",
+    stack: ["JavaScript", "Firebase"],
+    status: "ativo",
+    demoTipo: "iframe",
+    demoUrl: "https://muchen-b5e48.web.app/",
+    codigoUrl: "https://github.com/Murilo-Valiati/brasa-idle-rpg",
+    destaque: true,
+  },
+  {
+    slug: "plasma-studio-3d",
+    titulo: "Plasma Studio 3D",
+    resumo: "Site de impressão 3D feito para um cliente em Palmas-TO.",
+    stack: [],
+    status: "ativo",
+    demoTipo: "iframe",
+    demoUrl: "https://plasma-studio-3d.vercel.app/",
+    destaque: true,
+  },
+  {
+    slug: "pipeline-de-notas",
+    titulo: "Pipeline de Notas",
+    resumo:
+      "Um toque nas costas do iPhone grava um áudio, que é transcrito e estruturado com a Gemini API e vira tarefa automaticamente no Reclaim.ai.",
+    solucao:
+      "Atalho Back Tap no iPhone → áudio → transcrição e estruturação com a Gemini API → tarefas criadas automaticamente no Reclaim.ai.",
+    stack: ["Atalhos do iOS", "Gemini API", "Reclaim.ai"],
+    status: "ativo",
+    demoTipo: "video",
+    demoUrl: "",
+  },
+  {
+    slug: "portal-avf",
+    titulo: "Portal AVF",
+    resumo:
+      "Portal interno de escritório contábil: LCDPR, chamados de TI, gestão de TI, legalização, financeiro, usuários e acessos.",
+    stack: [],
+    status: "em-desenvolvimento",
+    demoTipo: "imagens",
+    dadosFicticios: true,
+  },
+];
+
+function aplicarIniciais(arquivo: Arquivo): boolean {
+  if (arquivo.sementes?.includes(SEMENTE_INICIAIS)) return false;
+  const agora = new Date().toISOString();
+  let ordem = arquivo.projetos.reduce((m, p) => Math.max(m, p.ordem), -1);
+
+  for (const inicial of INICIAIS) {
+    if (arquivo.projetos.some((p) => p.slug === inicial.slug)) continue;
+    arquivo.projetos.push({
+      problema: "",
+      solucao: "",
+      aprendizados: "",
+      status: "em-desenvolvimento",
+      demoTipo: "link",
+      demoUrl: "",
+      codigoUrl: "",
+      capa: "",
+      galeria: [],
+      destaque: false,
+      dadosFicticios: false,
+      ...inicial,
+      publicado: false,
+      id: crypto.randomUUID(),
+      ordem: ++ordem,
+      criadoEm: agora,
+      atualizadoEm: agora,
+    });
+  }
+
+  // "Este portfólio": o texto migrado ainda descrevia a hospedagem antiga.
+  const portfolio = arquivo.projetos.find(
+    (p) => p.slug === "portfolio-pessoal-com-deploy-automatizado"
+  );
+  if (portfolio && /AWS/i.test(`${portfolio.resumo} ${portfolio.solucao}`)) {
+    const descricao =
+      "Site pessoal construído com Next.js e TypeScript, containerizado com Docker e publicado por GitHub Actions em um VPS com Caddy. Inclui painel administrativo próprio (autenticação por sessão, upload de imagem) para editar o conteúdo e os projetos sem mexer no código.";
+    portfolio.resumo = descricao;
+    portfolio.solucao = descricao;
+    portfolio.stack = portfolio.stack.map((t) => (t === "AWS" ? "VPS" : t));
+    portfolio.codigoUrl ||= "https://github.com/Murilo-Valiati/portfolio-site";
+    portfolio.atualizadoEm = agora;
+  }
+
+  arquivo.sementes = [...(arquivo.sementes || []), SEMENTE_INICIAIS];
+  return true;
+}
+
 async function ler(): Promise<Arquivo> {
-  if (!(await existe())) return semear();
-  const arquivo = await readJson<Arquivo>(ARQUIVO, { projetos: [] });
-  return { projetos: Array.isArray(arquivo.projetos) ? arquivo.projetos : [] };
+  const bruto = (await existe())
+    ? await readJson<Arquivo>(ARQUIVO, { projetos: [] })
+    : await semear();
+  const arquivo: Arquivo = {
+    sementes: Array.isArray(bruto.sementes) ? bruto.sementes : [],
+    // Registros gravados antes de um campo existir ganham o padrão dele.
+    projetos: (Array.isArray(bruto.projetos) ? bruto.projetos : []).map((p) => ({
+      ...p,
+      dadosFicticios: p.dadosFicticios === true,
+    })),
+  };
+  if (aplicarIniciais(arquivo)) await writeJsonAtomic(ARQUIVO, arquivo);
+  return arquivo;
 }
 
 function ordenados(projetos: Projeto[]): Projeto[] {
@@ -250,6 +375,7 @@ export function removerProjeto(id: string): Promise<void> {
       throw new ErroProjeto("Projeto não encontrado.", 404);
     }
     await writeJsonAtomic(ARQUIVO, {
+      ...arquivo,
       projetos: ordenados(restantes).map((p, i) => ({ ...p, ordem: i })),
     });
   });
@@ -264,7 +390,7 @@ export function reordenarProjetos(ids: string[]): Promise<Projeto[]> {
       .map((p, i) => ({ p, chave: posicao.get(p.id) ?? ids.length + i }))
       .sort((a, b) => a.chave - b.chave)
       .map(({ p }, i) => ({ ...p, ordem: i }));
-    await writeJsonAtomic(ARQUIVO, { projetos });
+    await writeJsonAtomic(ARQUIVO, { ...arquivo, projetos });
     return projetos;
   });
 }

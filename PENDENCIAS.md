@@ -9,10 +9,18 @@
 - [ ] **Ícones PNG** (`src/app/apple-icon.png`, `public/icone-512.png`) ainda têm o verde antigo. Precisam ser refeitos com a paleta nova.
 - [ ] **Descrição e tags do projeto "Portfólio"** ainda citam AWS; o site agora roda em VPS (Hostinger) com imagem no GHCR. A página `/servicos` também cita AWS na stack.
 
-## Etapas 3 e 4 (adiantando)
-- [ ] Vídeo do Pipeline de Notas e vídeo/screenshots do Portal AVF com dados fictícios.
-- [ ] Textos finais dos cases (os iniciais entram como rascunho).
-
 ## Etapa 2
 - [ ] **Revisar o projeto migrado** em `/admin/projetos`: o resumo e a solução ainda citam "AWS EC2" e a tag "AWS"; preencher problema, aprendizados e a URL do código.
 - [ ] **Upload aceita só imagem** (JPG, PNG, WEBP, GIF até 5 MB). Vídeo de demo fica para a Etapa 3: decidir entre ampliar o upload ou hospedar o vídeo fora e colar a URL.
+
+## Etapa 3
+Os quatro projetos novos entram como **rascunho** (não aparecem no site). Para revisar: `/admin/projetos` → Editar; logado, a página `/projetos/<slug>` mostra o rascunho.
+
+- [ ] **Capas.** Sem capa, o card mostra só o título sobre um fundo liso. Enviar uma imagem por projeto (ela também vira a imagem de compartilhamento/Open Graph).
+- [ ] **Brasa:** escrever problema, solução e aprendizados; conferir a stack.
+- [ ] **Plasma Studio 3D:** informar a stack usada e escrever os textos do case. Confirmar com o cliente se pode ser exibido no portfólio.
+- [ ] **Pipeline de Notas:** gravar o vídeo de demonstração. O upload do site só aceita imagem, então hospede o vídeo (MP4) em outro lugar e cole a URL em "URL da demo"; enquanto estiver vazio, aparece "vídeo em breve". Escrever problema e aprendizados.
+- [ ] **Portal AVF:** enviar screenshots **com dados fictícios** na galeria; informar a stack e escrever os textos. O sistema marca "demo com dados fictícios" e recusa link, iframe e URL de código para ele.
+- [ ] **Portfólio:** a descrição foi atualizada automaticamente (saiu AWS, entrou VPS) e o repositório foi preenchido. Revisar o texto.
+- [ ] Marcar **Publicado** em cada projeto quando o texto estiver pronto.
+
