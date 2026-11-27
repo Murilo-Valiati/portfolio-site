@@ -40,7 +40,9 @@ export async function POST(req: NextRequest) {
 
   await fs.mkdir(UPLOADS_DIR, { recursive: true });
 
-  const filename = `avatar-${crypto.randomUUID()}.${ext}`;
+  // O prefixo só organiza a pasta; quem chama escolhe entre os dois conhecidos.
+  const prefixo = req.nextUrl.searchParams.get("tipo") === "projeto" ? "projeto" : "avatar";
+  const filename = `${prefixo}-${crypto.randomUUID()}.${ext}`;
   const bytes = Buffer.from(await file.arrayBuffer());
   await fs.writeFile(path.join(UPLOADS_DIR, filename), bytes);
 

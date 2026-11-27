@@ -12,3 +12,7 @@
 ## Etapas 3 e 4 (adiantando)
 - [ ] Vídeo do Pipeline de Notas e vídeo/screenshots do Portal AVF com dados fictícios.
 - [ ] Textos finais dos cases (os iniciais entram como rascunho).
+
+## Etapa 2
+- [ ] **Revisar o projeto migrado** em `/admin/projetos`: o resumo e a solução ainda citam "AWS EC2" e a tag "AWS"; preencher problema, aprendizados e a URL do código.
+- [ ] **Upload aceita só imagem** (JPG, PNG, WEBP, GIF até 5 MB). Vídeo de demo fica para a Etapa 3: decidir entre ampliar o upload ou hospedar o vídeo fora e colar a URL.

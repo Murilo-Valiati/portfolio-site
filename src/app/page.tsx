@@ -3,6 +3,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageBar } from "@/components/language-bar";
 import { ExpandableText } from "@/components/expandable-text";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { listarPublicados, ROTULO_STATUS } from "@/lib/projects";
 
 export const dynamic = "force-dynamic";
 
@@ -14,8 +15,8 @@ const nav = [
 ];
 
 export default async function Home() {
-  const { profile, skills, experience, projects, languages, contact } =
-    await getContent();
+  const [{ profile, skills, experience, languages, contact }, projetos] =
+    await Promise.all([getContent(), listarPublicados()]);
 
   return (
     <>
@@ -150,53 +151,73 @@ export default async function Home() {
             Projetos
             <span className="mt-3 block h-0.5 w-[46px] rounded-full bg-[var(--color-accent)]" />
           </h2>
+          {projetos.length === 0 && (
+            <p className="text-[15px] text-[var(--color-muted)]">
+              Em breve, novos projetos por aqui.
+            </p>
+          )}
           <div className="grid gap-[22px] sm:grid-cols-2">
-            {projects.map((project) => (
-              <article
-                key={project.id}
-                className="hover-card flex flex-col gap-3.5 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-surface)] p-[26px_28px]"
-              >
-                <h3 className="text-[17px] font-semibold">{project.title}</h3>
-                <p className="text-[14.5px] leading-[1.65] opacity-[.82]">
-                  {project.description}
-                </p>
-                <ul className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="tag-pill rounded-full px-2.5 py-[3px] text-[11px]"
+            {projetos.map((projeto) => {
+              const temDemo =
+                temLink(projeto.demoUrl) &&
+                (projeto.demoTipo === "link" || projeto.demoTipo === "iframe");
+              const temCodigo = temLink(projeto.codigoUrl);
+              return (
+                <article
+                  key={projeto.id}
+                  id={`projeto-${projeto.slug}`}
+                  className="hover-card flex flex-col gap-3.5 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-surface)] p-[26px_28px]"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-[17px] font-semibold">{projeto.titulo}</h3>
+                    <span
+                      className="text-[11px] text-[var(--color-muted)]"
                       style={{ fontFamily: "var(--font-mono)" }}
                     >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-                {(temLink(project.link) || temLink(project.repo)) && (
-                  <div className="mt-auto flex gap-5 pt-1.5 text-sm">
-                    {temLink(project.link) && (
-                      <a
-                        href={urlExterna(project.link)}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="border-b border-current pb-px opacity-[.82] transition hover:opacity-100 hover:text-[var(--color-link)]"
-                      >
-                        Ver projeto
-                      </a>
-                    )}
-                    {temLink(project.repo) && (
-                      <a
-                        href={urlExterna(project.repo)}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="border-b border-current pb-px opacity-[.82] transition hover:opacity-100 hover:text-[var(--color-link)]"
-                      >
-                        Código
-                      </a>
-                    )}
+                      {ROTULO_STATUS[projeto.status]}
+                    </span>
                   </div>
-                )}
-              </article>
-            ))}
+                  <p className="text-[14.5px] leading-[1.65] opacity-[.82]">
+                    {projeto.resumo}
+                  </p>
+                  <ul className="flex flex-wrap gap-2">
+                    {projeto.stack.map((tag) => (
+                      <li
+                        key={tag}
+                        className="tag-pill rounded-full px-2.5 py-[3px] text-[11px]"
+                        style={{ fontFamily: "var(--font-mono)" }}
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                  {(temDemo || temCodigo) && (
+                    <div className="mt-auto flex gap-5 pt-1.5 text-sm">
+                      {temDemo && (
+                        <a
+                          href={urlExterna(projeto.demoUrl)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="border-b border-current pb-px opacity-[.82] transition hover:opacity-100 hover:text-[var(--color-link)]"
+                        >
+                          Ver projeto
+                        </a>
+                      )}
+                      {temCodigo && (
+                        <a
+                          href={urlExterna(projeto.codigoUrl)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="border-b border-current pb-px opacity-[.82] transition hover:opacity-100 hover:text-[var(--color-link)]"
+                        >
+                          Código
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
           </div>
         </ScrollReveal>
 

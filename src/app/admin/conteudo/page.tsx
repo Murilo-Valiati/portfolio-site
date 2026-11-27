@@ -409,116 +409,16 @@ export default function AdminConteudoPage() {
           </button>
         </section>
 
-        {/* Projetos */}
+        {/* Projetos: agora têm tela própria */}
         <section className={cardClass}>
           <h2 className="text-lg font-semibold">Projetos</h2>
-          {content.projects.map((project, i) => (
-            <div
-              key={project.id}
-              className="flex flex-col gap-2 rounded-lg border border-[var(--color-border)] p-4"
-            >
-              <label className={labelClass}>
-                Título
-                <input
-                  className={inputClass}
-                  value={project.title}
-                  onChange={(e) => {
-                    const projects = [...content.projects];
-                    projects[i] = { ...projects[i], title: e.target.value };
-                    setContent({ ...content, projects });
-                  }}
-                />
-              </label>
-              <label className={labelClass}>
-                Descrição
-                <textarea
-                  className={`${inputClass} min-h-16`}
-                  value={project.description}
-                  onChange={(e) => {
-                    const projects = [...content.projects];
-                    projects[i] = { ...projects[i], description: e.target.value };
-                    setContent({ ...content, projects });
-                  }}
-                />
-              </label>
-              <label className={labelClass}>
-                Tags (separadas por vírgula)
-                <input
-                  className={inputClass}
-                  value={tagsDrafts[project.id] ?? project.tags.join(", ")}
-                  onChange={(e) =>
-                    setTagsDrafts({ ...tagsDrafts, [project.id]: e.target.value })
-                  }
-                  onBlur={(e) => {
-                    const projects = [...content.projects];
-                    projects[i] = { ...projects[i], tags: parseTags(e.target.value) };
-                    setContent({ ...content, projects });
-                  }}
-                />
-              </label>
-              <label className={labelClass}>
-                Link do projeto
-                <input
-                  className={inputClass}
-                  value={project.link}
-                  onChange={(e) => {
-                    const projects = [...content.projects];
-                    projects[i] = { ...projects[i], link: e.target.value };
-                    setContent({ ...content, projects });
-                  }}
-                />
-              </label>
-              <label className={labelClass}>
-                Link do repositório
-                <input
-                  className={inputClass}
-                  value={project.repo}
-                  onChange={(e) => {
-                    const projects = [...content.projects];
-                    projects[i] = { ...projects[i], repo: e.target.value };
-                    setContent({ ...content, projects });
-                  }}
-                />
-              </label>
-              <button
-                onClick={() => {
-                  setContent({
-                    ...content,
-                    projects: content.projects.filter((_, idx) => idx !== i),
-                  });
-                  const drafts = { ...tagsDrafts };
-                  delete drafts[project.id];
-                  setTagsDrafts(drafts);
-                }}
-                className={removeBtnClass}
-              >
-                Remover projeto
-              </button>
-            </div>
-          ))}
-          <button
-            onClick={() => {
-              const id = `projeto-${Date.now()}`;
-              setContent({
-                ...content,
-                projects: [
-                  ...content.projects,
-                  {
-                    id,
-                    title: "Novo projeto",
-                    description: "",
-                    tags: [],
-                    link: "#",
-                    repo: "#",
-                  },
-                ],
-              });
-              setTagsDrafts({ ...tagsDrafts, [id]: "" });
-            }}
-            className={addBtnClass}
-          >
-            + Adicionar projeto
-          </button>
+          <p className="text-sm opacity-80">
+            Os projetos passaram a ter um cadastro próprio, com textos do case,
+            demo, capa, galeria e ordem.
+          </p>
+          <a href="/admin/projetos" className={addBtnClass}>
+            Gerenciar projetos →
+          </a>
         </section>
 
         {/* Idiomas */}

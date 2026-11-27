@@ -16,7 +16,13 @@ const blocks = [
     href: "/admin/conteudo",
     title: "Administrativo",
     description:
-      "Edite a bio, foto de perfil, skills, experiência, projetos, idiomas e contatos do site.",
+      "Edite a bio, foto de perfil, skills, experiência, idiomas e contatos do site.",
+  },
+  {
+    href: "/admin/projetos",
+    title: "Projetos",
+    description:
+      "Cadastre os projetos do portfólio: textos do case, stack, demo, capa, galeria, ordem e destaque.",
   },
   {
     href: "/assistente",
