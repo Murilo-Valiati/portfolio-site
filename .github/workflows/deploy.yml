@@ -3,42 +3,33 @@ name: Deploy
 on:
   push:
     branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
 
 jobs:
-  build-and-deploy:
+  build-and-push:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ secrets.AWS_REGION }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Log in to Amazon ECR
-        uses: aws-actions/amazon-ecr-login@v2
-
+      # O servidor (VPS) busca a imagem "latest" sozinho a cada 5 minutos,
+      # então o GitHub não precisa de nenhuma chave de acesso ao servidor.
       - name: Build and push image
-        run: |
-          docker build -t "${{ secrets.ECR_REPOSITORY }}:latest" .
-          docker push "${{ secrets.ECR_REPOSITORY }}:latest"
-
-      - name: Deploy to EC2
-        uses: appleboy/ssh-action@v1
+        uses: docker/build-push-action@v6
         with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USER }}
-          key: ${{ secrets.EC2_SSH_KEY }}
-          script: |
-            set -e
-            aws ecr get-login-password --region ${{ secrets.AWS_REGION }} | sudo docker login --username AWS --password-stdin ${{ secrets.ECR_REPOSITORY }}
-            cd /opt/app
-            sudo docker compose pull
-            sudo docker compose up -d
-            # A imagem substituída vira "dangling"; sem esta limpeza elas
-            # acumulam até lotar o disco (aconteceu em 31/08: o pull falhou
-            # por falta de espaço e o site ficou servindo o build antigo).
-            sudo docker image prune -f
+          context: .
+          push: true
+          tags: |
+            ghcr.io/murilo-valiati/portfolio-site:latest
+            ghcr.io/murilo-valiati/portfolio-site:${{ github.sha }}
