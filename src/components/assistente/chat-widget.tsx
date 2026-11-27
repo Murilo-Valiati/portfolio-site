@@ -202,7 +202,7 @@ export function ChatWidget({
             key={i}
             className={`max-w-[85%] rounded-lg px-3 py-2 text-sm leading-relaxed ${
               m.role === "user"
-                ? "self-end whitespace-pre-wrap bg-[var(--color-accent)] text-[var(--rich-black)]"
+                ? "self-end whitespace-pre-wrap bg-[var(--color-accent)] text-[var(--color-on-accent)]"
                 : "self-start border border-[var(--color-border)]"
             }`}
           >
@@ -238,7 +238,7 @@ export function ChatWidget({
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[var(--rich-black)] transition disabled:opacity-50"
+          className="rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[var(--color-on-accent)] transition disabled:opacity-50"
         >
           Enviar
         </button>

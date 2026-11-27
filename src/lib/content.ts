@@ -12,7 +12,8 @@ export interface Project {
 
 export interface Language {
   name: string;
-  level: number;
+  /** Nível em texto livre (ex.: "básico, estudando"). Dados antigos guardavam 0–100. */
+  level: string;
 }
 
 export interface Experience {
@@ -107,9 +108,9 @@ export const DEFAULT_CONTENT: SiteContent = {
     },
   ],
   languages: [
-    { name: "Português", level: 100 },
-    { name: "Inglês", level: 5 },
-    { name: "Espanhol", level: 20 },
+    { name: "Português", level: "nativo" },
+    { name: "Inglês", level: "básico, estudando" },
+    { name: "Espanhol", level: "básico" },
   ],
   contact: {
     email: "murilo.valiat@gmail.com",
@@ -130,12 +131,17 @@ export async function getContent(): Promise<SiteContent> {
   try {
     const raw = await fs.readFile(CONTENT_FILE, "utf-8");
     const parsed = JSON.parse(raw);
-    return {
+    const merged: SiteContent = {
       ...DEFAULT_CONTENT,
       ...parsed,
       profile: { ...DEFAULT_CONTENT.profile, ...parsed.profile },
       contact: { ...DEFAULT_CONTENT.contact, ...parsed.contact },
     };
+    merged.languages = (merged.languages || []).map((l) => ({
+      name: l.name,
+      level: nivelIdioma(l.level),
+    }));
+    return merged;
   } catch {
     await ensureDataDir();
     await fs.writeFile(CONTENT_FILE, JSON.stringify(DEFAULT_CONTENT, null, 2));
@@ -146,6 +152,26 @@ export async function getContent(): Promise<SiteContent> {
 export async function saveContent(content: SiteContent): Promise<void> {
   await ensureDataDir();
   await fs.writeFile(CONTENT_FILE, JSON.stringify(content, null, 2));
+}
+
+/**
+ * O nível de idioma já foi um número de 0 a 100 (barra de progresso). Agora é
+ * texto livre; números antigos viram o rótulo equivalente na leitura, e o
+ * painel passa a salvar texto.
+ */
+export function nivelIdioma(valor: unknown): string {
+  if (typeof valor === "string") return valor;
+  if (typeof valor !== "number" || Number.isNaN(valor)) return "";
+  if (valor >= 95) return "fluente";
+  if (valor >= 70) return "avançado";
+  if (valor >= 40) return "intermediário";
+  return "básico";
+}
+
+/** Link de projeto só existe se foi preenchido de verdade ("#" era o placeholder). */
+export function temLink(valor: string | undefined | null): boolean {
+  const limpo = (valor || "").trim();
+  return limpo !== "" && limpo !== "#";
 }
 
 /**

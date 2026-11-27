@@ -79,7 +79,7 @@ export function LessonContentEditor({
           type="button"
           onClick={salvar}
           disabled={saving}
-          className="rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[var(--rich-black)] transition disabled:opacity-50"
+          className="rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[var(--color-on-accent)] transition disabled:opacity-50"
         >
           {saving ? "Salvando..." : "Salvar conteúdo"}
         </button>

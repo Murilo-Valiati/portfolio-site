@@ -1,4 +1,4 @@
-import { getContent, urlExterna } from "@/lib/content";
+import { getContent, temLink, urlExterna } from "@/lib/content";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageBar } from "@/components/language-bar";
 import { ExpandableText } from "@/components/expandable-text";
@@ -48,7 +48,7 @@ export default async function Home() {
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-24 px-4 pt-16 pb-24 sm:gap-28 sm:px-7 sm:pt-[72px]">
         <ScrollReveal id="sobre" className="flex flex-col items-start gap-7 pt-2">
-          <div className="avatar-ring flex h-[132px] w-[132px] items-center justify-center overflow-hidden rounded-full bg-[var(--color-accent)] font-[family-name:var(--font-display)] text-[32px] font-semibold text-[var(--rich-black)] sm:h-[156px] sm:w-[156px] sm:text-[38px]">
+          <div className="avatar-ring flex h-[132px] w-[132px] items-center justify-center overflow-hidden rounded-full bg-[var(--color-accent)] font-[family-name:var(--font-display)] text-[32px] font-semibold text-[var(--color-on-accent)] sm:h-[156px] sm:w-[156px] sm:text-[38px]">
             {profile.avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -171,20 +171,30 @@ export default async function Home() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto flex gap-5 pt-1.5 text-sm">
-                  <a
-                    href={urlExterna(project.link)}
-                    className="border-b border-current pb-px opacity-[.82] transition hover:opacity-100 hover:text-[var(--color-accent)]"
-                  >
-                    Ver projeto
-                  </a>
-                  <a
-                    href={urlExterna(project.repo)}
-                    className="border-b border-current pb-px opacity-[.82] transition hover:opacity-100 hover:text-[var(--color-accent)]"
-                  >
-                    Código
-                  </a>
-                </div>
+                {(temLink(project.link) || temLink(project.repo)) && (
+                  <div className="mt-auto flex gap-5 pt-1.5 text-sm">
+                    {temLink(project.link) && (
+                      <a
+                        href={urlExterna(project.link)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="border-b border-current pb-px opacity-[.82] transition hover:opacity-100 hover:text-[var(--color-link)]"
+                      >
+                        Ver projeto
+                      </a>
+                    )}
+                    {temLink(project.repo) && (
+                      <a
+                        href={urlExterna(project.repo)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="border-b border-current pb-px opacity-[.82] transition hover:opacity-100 hover:text-[var(--color-link)]"
+                      >
+                        Código
+                      </a>
+                    )}
+                  </div>
+                )}
               </article>
             ))}
           </div>
@@ -202,7 +212,7 @@ export default async function Home() {
           <div className="flex flex-wrap gap-3.5">
             <a
               href={`mailto:${contact.email}`}
-              className="rounded-[10px] border border-[var(--color-accent)] bg-[var(--color-accent)] px-5 py-[11px] text-sm text-[var(--rich-black)] transition hover:border-[var(--color-accent-strong)] hover:bg-[var(--color-accent-strong)]"
+              className="rounded-[10px] border border-[var(--color-accent)] bg-[var(--color-accent)] px-5 py-[11px] text-sm text-[var(--color-on-accent)] transition hover:border-[var(--color-accent-strong)] hover:bg-[var(--color-accent-strong)]"
             >
               Email
             </a>
@@ -236,10 +246,6 @@ export default async function Home() {
 
       <footer className="border-t border-[var(--color-border)] px-6 py-7 text-center text-[13px] text-[var(--color-muted)]">
         © {new Date().getFullYear()} {profile.name}
-        <span className="mx-2 opacity-50">·</span>
-        <a href="/admin" className="opacity-70 transition hover:text-[var(--color-accent)] hover:opacity-100">
-          Painel do usuário
-        </a>
       </footer>
     </>
   );

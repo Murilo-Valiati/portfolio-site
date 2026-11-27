@@ -116,7 +116,7 @@ export function CreateCourseForm({
           type="button"
           onClick={handleSubmit}
           disabled={saving || !title.trim()}
-          className="rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm text-[var(--rich-black)] disabled:opacity-50"
+          className="rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm text-[var(--color-on-accent)] disabled:opacity-50"
         >
           {saving ? "Criando..." : "Criar curso"}
         </button>

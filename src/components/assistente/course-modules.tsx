@@ -61,7 +61,7 @@ function ModuleSection({
               <span>{lesson.title}</span>
               {done && (
                 <span
-                  className="shrink-0 rounded-full px-2 py-0.5 text-xs text-[var(--rich-black)]"
+                  className="shrink-0 rounded-full px-2 py-0.5 text-xs text-[var(--color-on-accent)]"
                   style={{ background: "var(--color-accent-soft)" }}
                 >
                   Concluída
@@ -91,7 +91,7 @@ function ModuleSection({
                 type="button"
                 onClick={handleAddLesson}
                 disabled={saving || !lessonTitle.trim()}
-                className="rounded-md bg-[var(--color-accent)] px-3 py-1.5 text-sm text-[var(--rich-black)] disabled:opacity-50"
+                className="rounded-md bg-[var(--color-accent)] px-3 py-1.5 text-sm text-[var(--color-on-accent)] disabled:opacity-50"
               >
                 Adicionar
               </button>
@@ -202,7 +202,7 @@ export function CourseModules({
               type="button"
               onClick={handleAddModule}
               disabled={saving || !moduleTitle.trim()}
-              className="rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm text-[var(--rich-black)] disabled:opacity-50"
+              className="rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm text-[var(--color-on-accent)] disabled:opacity-50"
             >
               Adicionar
             </button>

@@ -79,7 +79,7 @@ function AdminLoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="mt-2 rounded-md bg-[var(--color-accent)] px-4 py-2 font-semibold text-[var(--rich-black)] transition disabled:opacity-60"
+          className="mt-2 rounded-md bg-[var(--color-accent)] px-4 py-2 font-semibold text-[var(--color-on-accent)] transition disabled:opacity-60"
         >
           {loading ? "Entrando..." : "Entrar"}
         </button>

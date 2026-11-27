@@ -1,44 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  /* Primary palette */
-  --rich-black: #021b1a;
-  --dark-green: #032221;
-  --bangladesh-green: #03624c;
-  --mountain-meadow: #2cc295;
-  --caribbean-green: #00df81;
-  --anti-flash-white: #f1f7f6;
+  /* Paleta (Realtime Colors, nov/2026) */
+  --ink: #0d1c0d;
+  --graphite: #141414;
+  --graphite-surface: #1d1d1d;
+  --mist: #dff1e0;
+  --sage: #97d099;
+  --sage-deep: #2e6b32;
+  --petrol: #325c6e;
+  --steel: #6282b7;
 
-  /* Secondary palette */
-  --pine: #06302b;
-  --basil: #0b453a;
-  --forest: #095544;
-  --frog: #17876d;
-  --mint: #2fa98c;
-  --stone: #707d7d;
-  --pistachio: #aac8c4;
-
-  /* Semantic tokens: light mode (default) */
-  --color-background: var(--anti-flash-white);
+  /* Tokens semânticos: modo claro (padrão) */
+  --color-background: #f1f8f1;
   --color-surface: #ffffff;
-  --color-foreground: var(--dark-green);
-  --color-muted: var(--stone);
-  --color-border: color-mix(in srgb, var(--stone) 30%, transparent);
-  --color-accent: var(--bangladesh-green);
-  --color-accent-strong: var(--forest);
-  --color-accent-soft: var(--pistachio);
+  --color-foreground: var(--ink);
+  --color-muted: #4d6350;
+  --color-border: color-mix(in srgb, #4d6350 28%, transparent);
+  --color-accent: var(--sage-deep);
+  --color-accent-strong: #245527;
+  --color-accent-soft: #cfe0d0;
+  --color-on-accent: #f1f8f1;
+  --color-secondary: var(--petrol);
+  --color-link: #3f5f96;
+  --color-tag-bg: color-mix(in srgb, var(--petrol) 18%, transparent);
+  --color-tag-fg: #1f4252;
 }
 
 :root.dark {
-  /* Semantic tokens: dark mode */
-  --color-background: var(--rich-black);
-  --color-surface: var(--dark-green);
-  --color-foreground: var(--anti-flash-white);
-  --color-muted: var(--pistachio);
-  --color-border: color-mix(in srgb, var(--mint) 25%, transparent);
-  --color-accent: var(--caribbean-green);
-  --color-accent-strong: var(--mountain-meadow);
-  --color-accent-soft: var(--forest);
+  /* Tokens semânticos: modo escuro (fundo cinza neutro, verde só no destaque) */
+  --color-background: var(--graphite);
+  --color-surface: var(--graphite-surface);
+  --color-foreground: #ececec;
+  --color-muted: #a6a9a6;
+  --color-border: color-mix(in srgb, #ffffff 13%, transparent);
+  --color-accent: var(--sage);
+  --color-accent-strong: #7dbd80;
+  --color-accent-soft: #2a332a;
+  --color-on-accent: var(--graphite);
+  --color-secondary: var(--petrol);
+  --color-link: #8ea6d4;
+  --color-tag-bg: var(--petrol);
+  --color-tag-fg: #ececec;
 }
 
 @theme inline {
@@ -120,15 +123,11 @@ body {
 
 .hover-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--steel) 60%, transparent);
   border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
 }
 
 .tag-pill {
-  color: var(--color-accent-strong);
-  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
-}
-
-:root.dark .tag-pill {
-  color: var(--color-foreground);
+  color: var(--color-tag-fg);
+  background: var(--color-tag-bg);
 }

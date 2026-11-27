@@ -11,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Painel do dia: agenda, notas e hábitos.",
     start_url: "/admin/hoje",
     display: "standalone",
-    background_color: "#021b1a",
-    theme_color: "#021b1a",
+    background_color: "#141414",
+    theme_color: "#141414",
     icons: [
       {
         src: "/icone-512.png",

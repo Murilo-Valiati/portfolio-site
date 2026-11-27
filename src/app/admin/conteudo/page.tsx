@@ -12,7 +12,7 @@ const cardClass =
 const removeBtnClass =
   "self-start rounded-md border border-[var(--color-border)] px-2 py-1 text-xs text-red-400 hover:border-red-400";
 const addBtnClass =
-  "self-start rounded-md border border-[var(--color-accent)] px-3 py-1.5 text-sm text-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-[var(--rich-black)] transition";
+  "self-start rounded-md border border-[var(--color-accent)] px-3 py-1.5 text-sm text-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-[var(--color-on-accent)] transition";
 
 export default function AdminConteudoPage() {
   const router = useRouter();
@@ -132,7 +132,7 @@ export default function AdminConteudoPage() {
               aria-label="Trocar foto de perfil"
               className="group relative shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-surface)]"
             >
-              <span className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-[var(--color-accent)] text-2xl font-semibold text-[var(--rich-black)]">
+              <span className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-[var(--color-accent)] text-2xl font-semibold text-[var(--color-on-accent)]">
                 {content.profile.avatarUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -144,7 +144,7 @@ export default function AdminConteudoPage() {
                   content.profile.avatarInitials
                 )}
               </span>
-              <span className="absolute -right-0.5 -bottom-0.5 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--color-surface)] bg-[var(--color-accent)] text-[var(--rich-black)] transition-transform group-hover:scale-110">
+              <span className="absolute -right-0.5 -bottom-0.5 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--color-surface)] bg-[var(--color-accent)] text-[var(--color-on-accent)] transition-transform group-hover:scale-110">
                 <svg
                   viewBox="0 0 24 24"
                   className="h-4 w-4"
@@ -167,7 +167,7 @@ export default function AdminConteudoPage() {
                 type="button"
                 onClick={() => fotoInputRef.current?.click()}
                 disabled={uploading}
-                className="self-start rounded-full border border-[var(--color-accent)] px-4 py-1.5 text-sm text-[var(--color-accent)] transition hover:bg-[var(--color-accent)] hover:text-[var(--rich-black)] disabled:opacity-50"
+                className="self-start rounded-full border border-[var(--color-accent)] px-4 py-1.5 text-sm text-[var(--color-accent)] transition hover:bg-[var(--color-accent)] hover:text-[var(--color-on-accent)] disabled:opacity-50"
               >
                 {uploading ? "Enviando…" : "Trocar foto"}
               </button>
@@ -536,17 +536,12 @@ export default function AdminConteudoPage() {
                 }}
               />
               <input
-                type="number"
-                min={0}
-                max={100}
-                className={`${inputClass} w-24`}
+                className={`${inputClass} flex-1`}
+                placeholder="Nível (ex.: básico, estudando)"
                 value={language.level}
                 onChange={(e) => {
                   const languages = [...content.languages];
-                  languages[i] = {
-                    ...languages[i],
-                    level: Math.min(100, Math.max(0, Number(e.target.value))),
-                  };
+                  languages[i] = { ...languages[i], level: e.target.value };
                   setContent({ ...content, languages });
                 }}
               />
@@ -567,7 +562,7 @@ export default function AdminConteudoPage() {
             onClick={() =>
               setContent({
                 ...content,
-                languages: [...content.languages, { name: "", level: 0 }],
+                languages: [...content.languages, { name: "", level: "" }],
               })
             }
             className={addBtnClass}
@@ -637,7 +632,7 @@ export default function AdminConteudoPage() {
           <button
             onClick={handleSave}
             disabled={saving}
-            className="rounded-md bg-[var(--color-accent)] px-5 py-2 font-semibold text-[var(--rich-black)] transition disabled:opacity-60"
+            className="rounded-md bg-[var(--color-accent)] px-5 py-2 font-semibold text-[var(--color-on-accent)] transition disabled:opacity-60"
           >
             {saving ? "Salvando..." : "Salvar alterações"}
           </button>

@@ -155,7 +155,7 @@ export function QuizPanel({
               type="button"
               onClick={corrigir}
               disabled={Object.keys(answers).length < questions.length}
-              className="self-start rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[var(--rich-black)] transition disabled:opacity-50"
+              className="self-start rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[var(--color-on-accent)] transition disabled:opacity-50"
             >
               Corrigir
             </button>
