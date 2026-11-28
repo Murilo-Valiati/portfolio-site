@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { HeroStatic } from "@/components/hero/hero-static";
 import type { HeroCores } from "@/components/hero/hero-scene";
 
-// three + R3F + drei só entram no navegador, e só depois que a página já
+// three + R3F só entram no navegador, e só depois que a página já
 // está interativa (ver `liberado` abaixo). Nada disso vai no HTML do servidor.
 const HeroScene = dynamic(() => import("@/components/hero/hero-scene"), {
   ssr: false,
@@ -23,19 +23,15 @@ function temWebGL(): boolean {
   }
 }
 
-/** Celular fraco ou economia de dados: fica na imagem estática. */
-function aparelhoFraco(): boolean {
-  const nav = navigator as Navigator & {
-    deviceMemory?: number;
-    connection?: { saveData?: boolean };
-  };
+/**
+ * Celular/tablet (tela de toque) ou economia de dados: fica na imagem parada.
+ * Decisão de 28/11/2026: com o estúdio 3D o Lighthouse mobile caía de 93 para
+ * 72; a imagem é uma captura da própria cena, então o visual é o mesmo.
+ */
+function usaImagem(): boolean {
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
   if (nav.connection?.saveData) return true;
-  const toque = window.matchMedia("(pointer: coarse)").matches;
-  if (!toque) return false;
-  const poucaMemoria = typeof nav.deviceMemory === "number" && nav.deviceMemory <= 4;
-  const poucosNucleos =
-    typeof nav.hardwareConcurrency === "number" && nav.hardwareConcurrency <= 4;
-  return poucaMemoria || poucosNucleos;
+  return window.matchMedia("(pointer: coarse)").matches;
 }
 
 function lerCores(): HeroCores {
@@ -78,12 +74,18 @@ function coresResolvidas(): HeroCores {
   return { ...cores, fonteTitulo };
 }
 
+/** Celular ou tela estreita: a cena roda no modo leve. */
+function telaLeve(): boolean {
+  return window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+}
+
 export function Hero3D({ sigla }: { sigla: string }) {
   const caixa = useRef<HTMLDivElement>(null);
   const [modo, setModo] = useState<Modo>("aguardando");
   const [cores, setCores] = useState<HeroCores | null>(null);
   const [visivel, setVisivel] = useState(true);
   const [parado, setParado] = useState(false);
+  const [leve, setLeve] = useState(false);
 
   useEffect(() => {
     let cancelado = false;
@@ -91,11 +93,12 @@ export function Hero3D({ sigla }: { sigla: string }) {
 
     const decidir = () => {
       if (cancelado) return;
-      if (!temWebGL() || aparelhoFraco()) {
+      if (usaImagem() || !temWebGL()) {
         setModo("estatico");
         return;
       }
       setParado(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      setLeve(telaLeve());
       // O logo é desenhado num canvas 2D: espera a fonte do título para não
       // sair com a fonte reserva.
       const pronto = () => {
@@ -159,20 +162,21 @@ export function Hero3D({ sigla }: { sigla: string }) {
 
   const tresD = modo === "3d" && cores;
 
+  // O espaço da cena tem altura fixa no layout, então nada salta enquanto ela
+  // carrega. A imagem parada já vem no HTML e o CSS só a mostra em telas de
+  // toque (assim ela aparece sem esperar o JavaScript); no desktop o quadro
+  // fica vazio até a cena entrar animada, ou mostra a imagem se não houver WebGL.
   return (
     <div ref={caixa} className="relative h-full w-full">
-      {/* A ilustração segura o espaço (sem salto de layout) até a cena assumir. */}
       <div
-        className={`absolute inset-0 transition-opacity duration-500 ${
-          tresD ? "pointer-events-none opacity-0" : "opacity-100"
-        }`}
-        aria-hidden={tresD ? true : undefined}
+        className="hero-parado h-full w-full"
+        data-forcar={modo === "estatico" ? "" : undefined}
       >
         <HeroStatic sigla={sigla} />
       </div>
       {tresD && (
         <div className="absolute inset-0">
-          <HeroScene sigla={sigla} cores={cores} visivel={visivel} parado={parado} />
+          <HeroScene sigla={sigla} cores={cores} visivel={visivel} parado={parado} leve={leve} />
         </div>
       )}
     </div>

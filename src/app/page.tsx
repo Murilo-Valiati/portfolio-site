@@ -105,7 +105,7 @@ export default async function Home() {
             </div>
 
             {/* Cena: abaixo do texto no celular; à direita, por trás dele, no desktop. */}
-            <div className="mt-6 h-[290px] w-full sm:absolute sm:inset-y-0 sm:right-[-40px] sm:mt-0 sm:h-auto sm:w-[64%]">
+            <div className="mt-6 h-[290px] w-full sm:absolute sm:inset-y-[-36px] sm:right-[-40px] sm:mt-0 sm:h-auto sm:w-[64%]">
               <Hero3D sigla={profile.shortName} />
             </div>
           </div>

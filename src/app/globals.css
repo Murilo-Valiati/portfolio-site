@@ -131,3 +131,28 @@ body {
   color: var(--color-tag-fg);
   background: var(--color-tag-bg);
 }
+
+/* Imagem parada do hero: visível em telas de toque (ou sem WebGL, via
+   data-forcar). Escondida, a imagem lazy nem é baixada. */
+.hero-parado {
+  display: none;
+}
+.hero-parado[data-forcar] {
+  display: block;
+}
+@media (pointer: coarse) {
+  .hero-parado {
+    display: block;
+  }
+}
+
+/* Ilustração parada do hero: só a imagem do tema ativo aparece (e é baixada). */
+.hero-tema-escuro {
+  display: none;
+}
+:root.dark .hero-tema-escuro {
+  display: block;
+}
+:root.dark .hero-tema-claro {
+  display: none;
+}

@@ -26,6 +26,13 @@ Os quatro projetos novos entram como **rascunho** (não aparecem no site). Para 
 
 
 ## Etapa 4 (hero 3D)
-- [x] **Corte de performance no celular: decidido manter o 3D em tudo** (27/11/2026). Lighthouse mobile local (mediana de 3): antes 100; com a cena 3D 89 (bloqueio de ~450 ms). Se quiser reverter, o corte é mostrar a ilustração estática em telas de toque (`aparelhoFraco` em `hero-3d.tsx`).
 - [ ] **Modelos melhores (opcional):** ver `ASSETS.md`.
-- [ ] O monitor da cena mostra o logo (sigla do perfil) e o clique leva à seção Projetos; as capas dos projetos em destaque não são mais usadas no hero.
+- [ ] O monitor da cena clicado leva à seção Projetos; as capas dos projetos em destaque não são mais usadas no hero.
+
+## Redesign do hero: estúdio 3D (28/11/2026)
+- [x] **Celular mostra a imagem parada** (decidido em 28/11/2026). Com o estúdio 3D o Lighthouse mobile ia de 93 para 72; com a imagem, 100. Em telas de toque a Hero mostra `public/hero/estudio-{claro,escuro}.webp`, capturas da própria cena. Para reverter, tirar `(pointer: coarse)` de `usaImagem()` em `hero-3d.tsx` e a regra `@media (pointer: coarse)` de `.hero-parado` no `globals.css`.
+- [ ] **Desktop: Lighthouse 78** (antes 100), por criar o contexto WebGL e compilar os shaders logo após o carregamento. Medido em Chrome headless, com GPU emulada na CPU; num computador com placa de vídeo o custo real é menor.
+- [ ] **Mudou a cena? Gere as imagens de novo:** `npm run build && npm run start`, depois `node scripts/capturar-hero.mjs http://localhost:3000`.
+- [ ] **Medições anteriores eram otimistas:** o Chrome de teste herdava o "reduzir movimento" do Windows e media a cena parada. O `lh.sh` agora força `--force-prefers-no-reduced-motion`.
+- [ ] **Windows com "reduzir movimento" ligado:** neste computador a cena aparece sem animação. Para ver as animações: Configurações → Acessibilidade → Efeitos visuais → Efeitos de animação.
+- [ ] **Docker local:** o Docker Desktop abriu com erro e não subiu o motor; o build de produção no Docker roda no GitHub Actions a cada publicação.
