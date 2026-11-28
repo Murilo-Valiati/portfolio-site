@@ -3,14 +3,14 @@
 ## Etapa 1
 - [ ] **E-mail de contato correto.** Hoje está `murilo.valiat@gmail.com` (não foi alterado). Informar o certo.
 - [ ] **Título do app da Apple ("Hoje").** O site instalado no iPhone abre direto em `/admin/hoje`, então parece proposital. Confirmar se fica.
-- [ ] **Título do hero.** É dado do painel, não código: em `/admin/conteudo` → Perfil → Título, trocar "Analista de TI" por "Desenvolvedor Full Stack em formação · Analista de TI".
-- [ ] **Botão "Código" do projeto atual.** Agora ele some quando não há URL. Para aparecer, preencher o repositório no painel (ex.: `github.com/Murilo-Valiati/portfolio-site`).
-- [ ] **Níveis de idioma.** Os números antigos viraram texto automático (100 → "fluente", 5 e 20 → "básico"). Ajustar no painel para o texto desejado (ex.: "nativo", "básico, estudando").
-- [ ] **Ícones PNG** (`src/app/apple-icon.png`, `public/icone-512.png`) ainda têm o verde antigo. Precisam ser refeitos com a paleta nova.
-- [ ] **Descrição e tags do projeto "Portfólio"** ainda citam AWS; o site agora roda em VPS (Hostinger) com imagem no GHCR. A página `/servicos` também cita AWS na stack.
+- [x] **Título do hero:** trocado para "Desenvolvedor Full Stack em formação · Analista de TI" por um ajuste automático que roda uma vez (28/11/2026). Pode ser editado no painel normalmente.
+- [x] **Botão "Código" do Portfólio:** o repositório já está preenchido e o botão aparece.
+- [ ] **Níveis de idioma.** Português virou "nativo" (28/11/2026). Inglês e espanhol estão como "básico"; se quiser outro texto (ex.: "básico, estudando"), ajustar em `/admin/conteudo`.
+- [x] **Ícones PNG** refeitos na paleta nova (28/11/2026). No iPhone, o ícone já instalado só muda ao remover e adicionar o site de novo à tela de início.
+- [x] **AWS fora do site:** o projeto Portfólio e a stack do `/servicos` agora dizem VPS (28/11/2026).
 
 ## Etapa 2
-- [ ] **Revisar o projeto migrado** em `/admin/projetos`: o resumo e a solução ainda citam "AWS EC2" e a tag "AWS"; preencher problema, aprendizados e a URL do código.
+- [ ] **Revisar o projeto migrado** em `/admin/projetos`: AWS já saiu e a URL do código está preenchida; falta escrever problema e aprendizados.
 - [ ] **Upload aceita só imagem** (JPG, PNG, WEBP, GIF até 5 MB). Vídeo de demo fica para a Etapa 3: decidir entre ampliar o upload ou hospedar o vídeo fora e colar a URL.
 
 ## Etapa 3
@@ -24,6 +24,9 @@ Os quatro projetos novos entram como **rascunho** (não aparecem no site). Para 
 - [ ] **Portfólio:** a descrição foi atualizada automaticamente (saiu AWS, entrou VPS) e o repositório foi preenchido. Revisar o texto.
 - [ ] Marcar **Publicado** em cada projeto quando o texto estiver pronto.
 
+
+## Infra
+- [ ] **Apagar os segredos antigos da AWS/EC2 no GitHub** (`AWS_*`, `EC2_*`, `ECR_REPOSITORY`): o deploy usa só o `GITHUB_TOKEN`. Em github.com/Murilo-Valiati/portfolio-site → Settings → Secrets and variables → Actions.
 
 ## Etapa 4 (hero 3D)
 - [ ] **Modelos melhores (opcional):** ver `ASSETS.md`.

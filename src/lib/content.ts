@@ -127,10 +127,44 @@ async function ensureDataDir() {
   await fs.mkdir(DATA_DIR, { recursive: true });
 }
 
+const AJUSTE_2026_11 = "revamp-2026-11";
+
+/**
+ * Ajustes pedidos pelo dono que caem nos dados do painel, aplicados uma única
+ * vez (marcados em `ajustes` no próprio arquivo). Cada um só age se o valor
+ * ainda for o antigo, então nunca sobrescreve uma edição feita no painel.
+ */
+function aplicarAjustes(dados: Record<string, unknown>): boolean {
+  const feitos = Array.isArray(dados.ajustes) ? (dados.ajustes as string[]) : [];
+  if (feitos.includes(AJUSTE_2026_11)) return false;
+
+  const perfil = dados.profile as { title?: string } | undefined;
+  if (perfil && perfil.title?.trim() === "Analista de TI") {
+    perfil.title = "Desenvolvedor Full Stack em formação · Analista de TI";
+  }
+  // O nível do português veio da antiga barra (100 → "fluente", automático).
+  const idiomas = Array.isArray(dados.languages)
+    ? (dados.languages as { name?: string; level?: unknown }[])
+    : [];
+  for (const idioma of idiomas) {
+    const antigo = typeof idioma.level === "number" || idioma.level === "fluente";
+    if (/portugu/i.test(idioma.name || "") && antigo) {
+      idioma.level = "nativo";
+    }
+  }
+
+  dados.ajustes = [...feitos, AJUSTE_2026_11];
+  return true;
+}
+
 export async function getContent(): Promise<SiteContent> {
   try {
     const raw = await fs.readFile(CONTENT_FILE, "utf-8");
     const parsed = JSON.parse(raw);
+    if (aplicarAjustes(parsed)) {
+      await fs.writeFile(CONTENT_FILE, JSON.stringify(parsed, null, 2));
+    }
+    delete parsed.ajustes;
     const merged: SiteContent = {
       ...DEFAULT_CONTENT,
       ...parsed,
@@ -151,7 +185,17 @@ export async function getContent(): Promise<SiteContent> {
 
 export async function saveContent(content: SiteContent): Promise<void> {
   await ensureDataDir();
-  await fs.writeFile(CONTENT_FILE, JSON.stringify(content, null, 2));
+  // O painel não conhece `ajustes`; preservá-lo evita reaplicar os ajustes.
+  let ajustes: unknown;
+  try {
+    ajustes = JSON.parse(await fs.readFile(CONTENT_FILE, "utf-8")).ajustes;
+  } catch {
+    ajustes = undefined;
+  }
+  await fs.writeFile(
+    CONTENT_FILE,
+    JSON.stringify(Array.isArray(ajustes) ? { ...content, ajustes } : content, null, 2)
+  );
 }
 
 /**

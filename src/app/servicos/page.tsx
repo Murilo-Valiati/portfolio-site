@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ScrollReveal } from "@/components/scroll-reveal";
 
@@ -57,7 +58,7 @@ const TRABALHOS = [
       "Site pessoal com área administrativa: login por sessão, edição de textos e upload de imagem direto pelo navegador.",
     ganho: "O conteúdo muda sem tocar em código e sem chamar programador.",
     link: { href: "/", label: "Você está nele" },
-    stack: ["Next.js", "TypeScript", "Docker", "AWS"],
+    stack: ["Next.js", "TypeScript", "Docker", "VPS"],
   },
   {
     titulo: "Assistente de estudos com IA",
@@ -158,17 +159,17 @@ export default function ServicosPage() {
     <>
       <header className="sticky top-0 z-20 border-b border-[var(--color-border)] bg-[var(--color-background)]/[.82] backdrop-blur-[8px]">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-[18px] sm:px-7">
-          <a
+          <Link
             href="/"
             className={`shrink-0 ${display} text-[19px] tracking-[0.01em]`}
           >
             Murilo Valiati
-          </a>
+          </Link>
           <div className="flex min-w-0 flex-1 items-center justify-end gap-6">
             <nav className="no-scrollbar flex gap-4 overflow-x-auto text-sm sm:gap-[30px]">
-              <a href="/" className="nav-link shrink-0 opacity-[.72] transition hover:opacity-100">
+              <Link href="/" className="nav-link shrink-0 opacity-[.72] transition hover:opacity-100">
                 Portfólio
-              </a>
+              </Link>
               <a href="#trabalhos" className="nav-link shrink-0 opacity-[.72] transition hover:opacity-100">
                 Trabalhos
               </a>
