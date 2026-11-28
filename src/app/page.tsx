@@ -3,6 +3,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageBar } from "@/components/language-bar";
 import { ExpandableText } from "@/components/expandable-text";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { Hero3D } from "@/components/hero/hero-3d";
 import { ProjectCard } from "@/components/project-card";
 import { montarView } from "@/lib/projeto-view";
 import { listarPublicados } from "@/lib/projects";
@@ -52,39 +53,63 @@ export default async function Home() {
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-24 px-4 pt-16 pb-24 sm:gap-28 sm:px-7 sm:pt-[72px]">
         <ScrollReveal id="sobre" className="flex flex-col items-start gap-7 pt-2">
-          <div className="avatar-ring flex h-[132px] w-[132px] items-center justify-center overflow-hidden rounded-full bg-[var(--color-accent)] font-[family-name:var(--font-display)] text-[32px] font-semibold text-[var(--color-on-accent)] sm:h-[156px] sm:w-[156px] sm:text-[38px]">
-            {profile.avatarUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={profile.avatarUrl}
-                alt={profile.name}
-                width={156}
-                height={156}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              profile.avatarInitials
-            )}
-          </div>
-          <div>
-            <h1 className="text-balance font-[family-name:var(--font-display)] text-[34px] font-semibold tracking-[-0.01em] sm:text-[44px]">
-              {profile.name}
-            </h1>
-            <div className="mt-2.5 flex flex-wrap items-center gap-3.5">
-              <span className="font-[family-name:var(--font-display)] text-[19px] italic text-[var(--color-accent)]">
-                {profile.title}
-              </span>
-              {profile.statusPill && (
-                <span
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] py-[5px] pr-3 pl-2.5 text-[11px] tracking-[0.04em] text-[var(--color-muted)]"
-                  style={{ fontFamily: "var(--font-mono)" }}
+          <div className="relative w-full">
+            <div className="relative z-10 flex flex-col items-start gap-6 sm:min-h-[430px] sm:max-w-[46%] sm:justify-center">
+              <div className="avatar-ring flex h-[112px] w-[112px] items-center justify-center overflow-hidden rounded-full bg-[var(--color-accent)] font-[family-name:var(--font-display)] text-[30px] font-semibold text-[var(--color-on-accent)] sm:h-[132px] sm:w-[132px] sm:text-[34px]">
+                {profile.avatarUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={profile.avatarUrl}
+                    alt={profile.name}
+                    width={132}
+                    height={132}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  profile.avatarInitials
+                )}
+              </div>
+              <div>
+                <h1 className="text-balance font-[family-name:var(--font-display)] text-[34px] font-semibold tracking-[-0.01em] sm:text-[44px]">
+                  {profile.name}
+                </h1>
+                <div className="mt-2.5 flex flex-wrap items-center gap-3.5">
+                  <span className="font-[family-name:var(--font-display)] text-[19px] italic text-[var(--color-accent)]">
+                    {profile.title}
+                  </span>
+                  {profile.statusPill && (
+                    <span
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] py-[5px] pr-3 pl-2.5 text-[11px] tracking-[0.04em] text-[var(--color-muted)]"
+                      style={{ fontFamily: "var(--font-mono)" }}
+                    >
+                      <span className="status-dot h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
+                      {profile.statusPill}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3.5">
+                <a
+                  href="#projetos"
+                  className="rounded-[10px] border border-[var(--color-accent)] bg-[var(--color-accent)] px-5 py-[11px] text-sm text-[var(--color-on-accent)] transition hover:border-[var(--color-accent-strong)] hover:bg-[var(--color-accent-strong)]"
                 >
-                  <span className="status-dot h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
-                  {profile.statusPill}
-                </span>
-              )}
+                  Ver projetos
+                </a>
+                <a
+                  href="#contato"
+                  className="rounded-[10px] border border-[var(--color-border)] px-5 py-[11px] text-sm transition hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)]/8 hover:text-[var(--color-accent)]"
+                >
+                  Contato
+                </a>
+              </div>
+            </div>
+
+            {/* Cena: abaixo do texto no celular; à direita, por trás dele, no desktop. */}
+            <div className="mt-6 h-[290px] w-full sm:absolute sm:inset-y-0 sm:right-[-40px] sm:mt-0 sm:h-auto sm:w-[64%]">
+              <Hero3D sigla={profile.shortName} />
             </div>
           </div>
+
           <p className="mt-1 max-w-[620px] text-[17px] leading-[1.75] opacity-[.92]">
             {profile.bio}
           </p>

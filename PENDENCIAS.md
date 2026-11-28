@@ -24,3 +24,8 @@ Os quatro projetos novos entram como **rascunho** (não aparecem no site). Para 
 - [ ] **Portfólio:** a descrição foi atualizada automaticamente (saiu AWS, entrou VPS) e o repositório foi preenchido. Revisar o texto.
 - [ ] Marcar **Publicado** em cada projeto quando o texto estiver pronto.
 
+
+## Etapa 4 (hero 3D)
+- [x] **Corte de performance no celular: decidido manter o 3D em tudo** (27/11/2026). Lighthouse mobile local (mediana de 3): antes 100; com a cena 3D 89 (bloqueio de ~450 ms). Se quiser reverter, o corte é mostrar a ilustração estática em telas de toque (`aparelhoFraco` em `hero-3d.tsx`).
+- [ ] **Modelos melhores (opcional):** ver `ASSETS.md`.
+- [ ] O monitor da cena mostra o logo (sigla do perfil) e o clique leva à seção Projetos; as capas dos projetos em destaque não são mais usadas no hero.
