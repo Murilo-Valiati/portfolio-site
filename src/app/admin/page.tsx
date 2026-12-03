@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 const removeBtnClass =
@@ -43,6 +44,12 @@ const blocks = [
       "Rastreador de hábitos — hábito âncora, bons e maus hábitos, progresso diário.",
   },
   {
+    href: "/admin/treino",
+    title: "Treino vocal",
+    description:
+      "O treino de segunda voz do computador, pelo celular: ouvir a guia, cantar e ver o resultado. Precisa do PC ligado.",
+  },
+  {
     href: "/admin/notas",
     title: "Notas",
     description:
@@ -64,12 +71,12 @@ export default function AdminHubPage() {
       <div className="mx-auto flex max-w-3xl flex-col gap-8">
         <div className="flex items-center justify-between">
           <div>
-            <a
+            <Link
               href="/"
               className="text-sm opacity-70 transition hover:text-[var(--color-accent)] hover:opacity-100"
             >
               ← Portfólio
-            </a>
+            </Link>
             <h1 className="mt-1 font-[family-name:var(--font-display)] text-[28px] font-semibold">
               Painel do usuário
             </h1>

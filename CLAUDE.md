@@ -93,3 +93,19 @@ substitui a antiga automação externa (Claude Cowork + Reclaim + Toki):
 - Backup do /data: cron diário na EC2 (`/etc/cron.daily/backup-app-data`)
   guarda 14 dias de tar.gz em /opt/backups — proteção contra corrupção e
   exclusão acidental; ainda não cobre perda da instância (S3 pendente de IAM).
+
+# Treino vocal pelo celular (02/12/2026)
+
+- `/admin/treino` repassa o painel de treino vocal que roda no PC do Murilo
+  (`Documents/Claude/Projetos/treino-vocal`, 127.0.0.1:8791). Nada do painel é
+  copiado para cá: a página, o JS e a API vêm do PC a cada pedido.
+- `src/lib/treino-ponte.ts`: fila em MEMÓRIA. O programa
+  `Documents/Claude/murilovaliati/ponte-treino/ponte.py` (no PC) consulta
+  `GET /api/treino/ponte` (long-poll, NOTES_KEY) e responde em
+  `POST /api/treino/ponte/{id}`. Nenhuma porta aberta no PC.
+- Privacidade (autorizado pelo Murilo em 02/12/2026): a gravação dele passa
+  pelo servidor, nunca é gravada em disco e sai da memória quando o PC a
+  recebe. Áudio do professor NÃO passa: `/api/arquivos/*` e
+  `/api/musicas/{id}/audio` estão fora da lista `PERMITIDOS` (no celular o
+  original toca como silêncio e a importação é recusada). Não ampliar a lista
+  sem autorização dele.
