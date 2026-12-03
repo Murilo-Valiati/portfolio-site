@@ -108,4 +108,7 @@ substitui a antiga automação externa (Claude Cowork + Reclaim + Toki):
   recebe. Áudio do professor NÃO passa: `/api/arquivos/*` e
   `/api/musicas/{id}/audio` estão fora da lista `PERMITIDOS` (no celular o
   original toca como silêncio e a importação é recusada). Não ampliar a lista
-  sem autorização dele.
+  sem autorização dele. `POST /api/diagnostico` (teste de microfone, só a
+  voz dele) entrou em 03/12/2026 sob a mesma autorização das tentativas.
+- Limites: a consulta (?...) é repassada inteira; corpo até 10 MB (padrão do
+  proxy do Next); prazo de 120 s por pedido.

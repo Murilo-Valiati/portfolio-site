@@ -94,6 +94,9 @@ const PERMITIDOS: Record<string, RegExp[]> = {
     /^\/api\/tentativas$/,
     /^\/api\/pos-ensaio$/,
     /^\/api\/musicas$/,
+    // Teste de microfone (03/12/2026): só a voz do próprio Murilo, sem guia,
+    // não entra no histórico. Mesma autorização das tentativas.
+    /^\/api\/diagnostico$/,
   ],
 };
 
