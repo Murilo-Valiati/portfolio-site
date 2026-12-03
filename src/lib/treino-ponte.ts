@@ -81,6 +81,10 @@ const PERMITIDOS: Record<string, RegExp[]> = {
     /^\/api\/estado$/,
     /^\/api\/evolucao$/,
     /^\/api\/musicas$/,
+    // Leitura do plano sem criar sessão e guias sintéticas (sem voz de ninguém).
+    /^\/api\/sessoes$/,
+    /^\/api\/sessoes\/\d+$/,
+    /^\/api\/sessoes\/\d+\/audio$/,
   ],
   POST: [
     /^\/api\/regiao$/,
