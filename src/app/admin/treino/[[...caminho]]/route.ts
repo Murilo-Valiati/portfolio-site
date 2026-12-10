@@ -129,3 +129,7 @@ export async function GET(req: NextRequest, { params }: Contexto) {
 export async function POST(req: NextRequest, { params }: Contexto) {
   return atender(req, (await params).caminho);
 }
+
+export async function DELETE(req: NextRequest, { params }: Contexto) {
+  return atender(req, (await params).caminho);
+}

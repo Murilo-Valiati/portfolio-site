@@ -109,6 +109,8 @@ substitui a antiga automação externa (Claude Cowork + Reclaim + Toki):
   `/api/musicas/{id}/audio` estão fora da lista `PERMITIDOS` (no celular o
   original toca como silêncio e a importação é recusada). Não ampliar a lista
   sem autorização dele. `POST /api/diagnostico` (teste de microfone, só a
-  voz dele) entrou em 03/12/2026 sob a mesma autorização das tentativas.
+  voz dele) entrou em 03/12/2026 sob a mesma autorização das tentativas. Em 10/12/2026 ele liberou também
+  `GET /api/musicas/{id}/frases`, `POST /api/frases/{id}/nota` e
+  `DELETE /api/tentativas/{id}` (apagar uma gravação dele).
 - Limites: a consulta (?...) é repassada inteira; corpo até 10 MB (padrão do
   proxy do Next); prazo de 120 s por pedido.

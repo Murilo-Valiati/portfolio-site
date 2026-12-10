@@ -71,7 +71,8 @@ export function pcConectado(): boolean {
 /**
  * Só estes caminhos do painel podem ser usados pelo site. Ficam de fora:
  * áudio original do professor (/api/arquivos/...), importação de áudio do
- * professor (/api/musicas/{id}/audio), reprodução e exclusão de gravações.
+ * professor (/api/musicas/{id}/audio) e reprodução de gravações. Exclusão só
+ * de uma tentativa por vez (DELETE liberado pelo Murilo em 10/12/2026).
  */
 const PERMITIDOS: Record<string, RegExp[]> = {
   GET: [
@@ -85,6 +86,9 @@ const PERMITIDOS: Record<string, RegExp[]> = {
     /^\/api\/sessoes$/,
     /^\/api\/sessoes\/\d+$/,
     /^\/api\/sessoes\/\d+\/audio$/,
+    // "Conferir notas" (10/12/2026, liberado pelo Murilo): notas transcritas em
+    // texto, sem áudio.
+    /^\/api\/musicas\/\d+\/frases$/,
   ],
   POST: [
     /^\/api\/regiao$/,
@@ -97,7 +101,12 @@ const PERMITIDOS: Record<string, RegExp[]> = {
     // Teste de microfone (03/12/2026): só a voz do próprio Murilo, sem guia,
     // não entra no histórico. Mesma autorização das tentativas.
     /^\/api\/diagnostico$/,
+    // Corrigir uma nota da transcrição (guarda o original). Liberado 10/12/2026.
+    /^\/api\/frases\/\d+\/nota$/,
   ],
+  // Apagar UMA tentativa dele (gravação + resultado), com confirmação na tela.
+  // Liberado pelo Murilo em 10/12/2026.
+  DELETE: [/^\/api\/tentativas\/\d+$/],
 };
 
 export function permitido(metodo: string, caminho: string): boolean {
