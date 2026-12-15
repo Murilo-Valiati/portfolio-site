@@ -114,3 +114,25 @@ substitui a antiga automação externa (Claude Cowork + Reclaim + Toki):
   `DELETE /api/tentativas/{id}` (apagar uma gravação dele).
 - Limites: a consulta (?...) é repassada inteira; corpo até 10 MB (padrão do
   proxy do Next); prazo de 120 s por pedido.
+
+# Guarda-roupa (15/12/2026, fase 1a)
+
+- `/admin/guarda-roupa` (privado, atrás do proxy): acervo, nova peça, ficha da
+  peça, perfil (medidas com HISTÓRICO: mudança vira linha nova, nunca
+  sobrescreve) e ajustes (importar dados.json, exportar ZIP, apagar tudo
+  com "APAGAR"). Plano e decisões: `docs/guarda-roupa/PROPOSTA.md` e
+  `MOTORES-IA.md`.
+- Dados em `/data/guarda-roupa/*.json` via json-store; fotos em
+  `/data/guarda-roupa/fotos`, servidas SÓ por
+  `/api/admin/guarda-roupa/fotos/[arquivo]` (proxy + checagem de sessão na
+  própria rota). NUNCA usar `/api/uploads` (é pública, cache de 1 ano).
+- O navegador reduz e re-codifica a foto antes do upload (apaga EXIF/GPS).
+- Cada campo inferível guarda `origem` (eu/etiqueta/ia/loja). Valor "ia" só
+  vira "eu" quando o Murilo confirma (fase 1b).
+- Compra agrupada (`Compra` com vários itens e um total): NUNCA ratear o
+  valor entre as peças; preço individual fica vazio.
+- Repositório PÚBLICO: dados pessoais (medidas, inventário, preços) nunca
+  entram no código. O cadastro inicial fica fora do Git, em
+  `murilovaliati/guarda-roupa-privado/`, e entra por Ajustes → Importar.
+- Motor de IA ainda não escolhido (teste do Codex em andamento, Gemini como
+  base). Nenhum serviço pago é ligado sem escolha explícita dele.

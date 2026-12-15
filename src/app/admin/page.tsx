@@ -50,6 +50,12 @@ const blocks = [
       "O treino de segunda voz do computador, pelo celular: ouvir a guia, cantar e ver o resultado. Precisa do PC ligado.",
   },
   {
+    href: "/admin/guarda-roupa",
+    title: "Guarda-roupa",
+    description:
+      "Suas roupas fotografadas, medidas e compras num catálogo privado. Base do consultor de estilo e do Personal Shopper.",
+  },
+  {
     href: "/admin/notas",
     title: "Notas",
     description:
