@@ -1,5 +1,7 @@
 # Guarda-roupa: motores de IA com a OpenAI (15/12/2026)
 
+> **15/12/2026:** a decisão final está em `DECISAO-MOTOR.md`. Este arquivo guarda a análise e as evidências dos testes.
+
 Este relatório complementa a `PROPOSTA.md`. Ele compara três caminhos para usar a OpenAI no módulo. Nada foi instalado nem implementado.
 
 **Fontes.** Li a documentação oficial em 15/12/2026. Os endereços `developers.openai.com/codex/*` hoje redirecionam para `learn.chatgpt.com/docs/*`. Várias páginas são longas, e a ferramenta de leitura devolveu um resumo em vez do texto integral. Esses itens estão marcados com *(resumo)*: o conteúdo é da página, mas a redação não é literal. O restante é citação direta. A lista de páginas está no fim.

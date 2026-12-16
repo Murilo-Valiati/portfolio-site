@@ -1,6 +1,6 @@
 # Guarda-roupa: proposta de integração (15/12/2026)
 
-> **Estado em 15/12/2026:** a fase 1a está implementada: perfil com histórico de medidas, acervo, ficha da peça, fotos privadas, compras agrupadas, importar, exportar e apagar. A IA (fase 1b em diante) ainda não está ligada. A escolha do motor está em `MOTORES-IA.md`.
+> **Estado em 15/12/2026:** a fase 1a está implementada: perfil com histórico de medidas, acervo, ficha da peça, fotos privadas, compras agrupadas, importar, exportar e apagar. A IA (fase 1b em diante) ainda não está ligada. A decisão de motor está em `DECISAO-MOTOR.md` (substitui o que esta proposta diz sobre motores).
 
 Proposta para o módulo Guarda-roupa com o Personal Shopper. Nada foi implementado ainda. As marcas [Certeza], [Provável] e [Chute] seguem a mesma regra pedida para o consultor.
 
