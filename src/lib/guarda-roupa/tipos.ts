@@ -145,6 +145,14 @@ export interface Medidas {
   peCinturaCalcaCm: number | null;
   cinturaOmbroCm: number | null;
   comprimentoPeCm: number | null;
+  ombroCm?: number | null;
+  pescocoCm?: number | null;
+  bracoComprimentoCm?: number | null;
+  bracoCircCm?: number | null;
+  mangaCm?: number | null;
+  coxaCm?: number | null;
+  entrepernaCm?: number | null;
+  cinturaCalcaCm?: number | null;
   calcado: string;
 }
 

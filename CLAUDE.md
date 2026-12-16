@@ -134,5 +134,17 @@ substitui a antiga automação externa (Claude Cowork + Reclaim + Toki):
 - Repositório PÚBLICO: dados pessoais (medidas, inventário, preços) nunca
   entram no código. O cadastro inicial fica fora do Git, em
   `murilovaliati/guarda-roupa-privado/`, e entra por Ajustes → Importar.
-- Motor de IA ainda não escolhido (teste do Codex em andamento, Gemini como
-  base). Nenhum serviço pago é ligado sem escolha explícita dele.
+- Motor de IA: Gemini Flash, aprovado em 15/12/2026
+  (`docs/guarda-roupa/DECISAO-MOTOR.md`). Interface única em
+  `src/lib/guarda-roupa/ia/motor.ts`; adaptador em `ia/gemini.ts`.
+- Fase 1b (cadastro por foto): botão "Preencher com IA" na ficha. A IA só
+  SUGERE (origem "ia" ou "etiqueta"); "Está tudo certo" converte ia → eu.
+  Travas no servidor: só liga com `GUARDA_ROUPA_IA_PAGO=1` (chave de projeto
+  COM faturamento: no gratuito o Google treina com as fotos) e
+  `GUARDA_ROUPA_GEMINI_KEY` (chave própria, separada da agenda). Modelo fixo
+  `GUARDA_ROUPA_GEMINI_MODELO` (padrão gemini-3.8-flash). Teto mensal
+  `GUARDA_ROUPA_IA_TETO_USD` (padrão 2) contado em `/data/guarda-roupa/ia-uso.json`;
+  no teto recusa, sem trocar de provedor. Nada de prompt/foto em log.
+  ~US$ 0,005 por leitura (foto + etiqueta).
+- Nunca usar "Grounding with Google Search" para achar produtos (termos
+  proíbem coleta automática de links).

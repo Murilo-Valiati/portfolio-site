@@ -35,6 +35,12 @@ export const api = {
   salvarCompra: (dados: Partial<Compra>) => pedir<{ compra: Compra }>("/compras", json("POST", dados)),
   importar: (dados: unknown) =>
     pedir<{ pecas: number; compras: number; perfil: boolean }>("/importar", json("POST", dados)),
+  iaEstado: () =>
+    pedir<{ ligada: boolean; motivo: string | null; motor: string; modelo: string; tetoUsd: number;
+      uso: { chamadas: number; custoUsd: number } }>("/ia/estado"),
+  iaClassificar: (fotos: { arquivo: string; tipo: string }[]) =>
+    pedir<{ sugestao: Record<string, { valor: string | null; origem: "etiqueta" | "foto" | null } | string>;
+      uso: { custoUsd: number } }>("/ia/classificar", json("POST", { fotos })),
   apagarTudo: (confirmacao: string) => pedir<{ ok: true }>("/apagar-tudo", json("POST", { confirmacao })),
   async enviarFoto(arquivo: File): Promise<string> {
     const pronta = await prepararFoto(arquivo);

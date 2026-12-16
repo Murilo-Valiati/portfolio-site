@@ -31,7 +31,16 @@ export default function FichaPeca({ params }: { params: Promise<{ id: string }> 
 
   async function alternar(campo: "favorita" | "arquivada" | "rascunho", valor: boolean, msg: string) {
     if (!peca) return;
-    const { peca: nova } = await api.atualizar(peca.id, { [campo]: valor });
+    const dados: Record<string, unknown> = { [campo]: valor };
+    // Confirmar a peça confirma também as sugestões da IA que ficaram nela.
+    if (campo === "rascunho" && !valor) {
+      for (const [k, c] of Object.entries(peca)) {
+        if (c && typeof c === "object" && "origem" in c && (c as { origem: string }).origem === "ia") {
+          dados[k] = { ...(c as object), origem: "eu" };
+        }
+      }
+    }
+    const { peca: nova } = await api.atualizar(peca.id, dados);
     setPeca(nova);
     setAviso(msg);
   }
@@ -57,7 +66,7 @@ export default function FichaPeca({ params }: { params: Promise<{ id: string }> 
 
       {peca.rascunho && (
         <div className="mt-5 bg-[var(--color-accent-soft)] px-5 py-4 text-[14px] leading-relaxed">
-          Esta peça veio do cadastro inicial e ainda não foi conferida. Revise os campos, adicione as fotos reais e confirme.
+          Esta peça ainda não foi conferida. Revise os campos (os marcados como IA são sugestões), adicione as fotos reais e confirme.
           <button
             onClick={() => alternar("rascunho", false, "Peça confirmada.")}
             className="ml-2 underline underline-offset-2"

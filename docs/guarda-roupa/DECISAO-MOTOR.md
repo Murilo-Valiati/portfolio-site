@@ -1,6 +1,6 @@
 # Decisão: motor de IA do Guarda-roupa
 
-**Estado:** proposta fechada por Claude Code e ChatGPT em 15/12/2026. **Aguarda aprovação do Murilo.**
+**Estado:** aprovada pelo Murilo em 15/12/2026 (proposta fechada por Claude Code e ChatGPT).
 Este registro substitui as recomendações de motor em `PROPOSTA.md` e as conclusões provisórias de `MOTORES-IA.md` (os testes e as evidências continuam lá, seções 6 e 7).
 
 ## Decisão
@@ -24,8 +24,11 @@ Este registro substitui as recomendações de motor em `PROPOSTA.md` e as conclu
 
 ## Condições antes de ligar
 
-1. **Termos do Gemini (apontados pelo ChatGPT, não verificados por mim):** (a) os resultados e links do "Grounding with Google Search" têm restrições para coleta automatizada e para alimentar crawler, então ele não serve como descobridor de URLs do Personal Shopper; (b) há uma cláusula sobre a API ser para desenvolvedores que constroem aplicações. Conferir os dois antes de declarar conformidade.
-2. **Fotos reais só no plano pago.** No gratuito, o Google pode usar os dados para melhorar o produto. No pago, não usa para treino, mas pode reter por um tempo para segurança. Faturamento só com autorização explícita do Murilo.
+1. **Termos do Gemini (conferidos em 15/12/2026, versão vigente desde 23/03/2026):**
+   - A API é "for developers building with Google AI models for professional or business purposes" e "not for consumer use". O texto não trata de quem constrói um app pessoal para uso próprio. O site já usa o Gemini para a agenda; o Guarda-roupa segue o mesmo enquadramento (desenvolvedor usando no próprio software). Ponto em aberto, não confirmado pelo Google.
+   - Idade mínima de 18 anos.
+   - "Grounding with Google Search": proibido coletar links por meios automáticos, montar índice ou base de dados e usar para crawling ou scraping. **Não será usado para o Personal Shopper.** Quando usado, os dados ficam 30 dias no Google.
+2. **Fotos reais só no plano pago.** No gratuito, o Google usa o conteúdo para melhorar produtos e revisores humanos podem lê-lo. No pago (projeto do Cloud com faturamento ativo), não usa para melhorar produtos; guarda por tempo limitado só para detectar abuso, sem prazo informado. Faturamento só com autorização explícita do Murilo.
 3. **Modelo fixado** (ex.: `gemini-3.8-flash`), não `gemini-flash-latest`, para que qualidade e custo não mudem sozinhos.
 4. **Limite de gasto real na aplicação**, não só alerta. Sem troca automática para provedor pago.
 5. **Coletor comercial protegido** contra SSRF, redirecionamentos, respostas grandes demais e instruções maliciosas nas páginas.

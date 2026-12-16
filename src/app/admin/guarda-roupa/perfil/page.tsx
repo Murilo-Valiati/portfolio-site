@@ -16,9 +16,17 @@ const CAMPOS_MEDIDAS: { k: keyof Omit<Medidas, "data" | "calcado">; label: strin
   { k: "peCinturaCalcaCm", label: "Pé até a cintura da calça (cm)" },
   { k: "cinturaOmbroCm", label: "Cintura até o ombro (cm)" },
   { k: "comprimentoPeCm", label: "Comprimento do pé (cm)" },
+  { k: "ombroCm", label: "Ombro a ombro (cm)" },
+  { k: "pescocoCm", label: "Pescoço (cm)" },
+  { k: "bracoComprimentoCm", label: "Comprimento do braço (cm)" },
+  { k: "bracoCircCm", label: "Circunferência do braço (cm)" },
+  { k: "mangaCm", label: "Comprimento da manga (cm)" },
+  { k: "coxaCm", label: "Coxa (cm)" },
+  { k: "entrepernaCm", label: "Entreperna (cm)" },
+  { k: "cinturaCalcaCm", label: "Cintura onde usa a calça (cm)" },
 ];
 
-const num = (n: number | null) => (n === null ? "" : String(n).replace(".", ","));
+const num = (n: number | null | undefined) => (n == null ? "" : String(n).replace(".", ","));
 const lerNum = (t: string) => {
   const n = Number(t.replace(",", "."));
   return t.trim() === "" || !Number.isFinite(n) ? null : n;

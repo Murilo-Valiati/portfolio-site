@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CATEGORIAS,
   CLIMAS,
@@ -77,6 +77,48 @@ export function FormPeca({
   const [erro, setErro] = useState("");
   const inputFoto = useRef<HTMLInputElement>(null);
   const tipoFoto = useRef<FotoPeca["tipo"]>("peca");
+  const [ia, setIa] = useState<{ ligada: boolean; motivo: string | null } | null>(null);
+  const [lendo, setLendo] = useState(false);
+  const [notaIa, setNotaIa] = useState("");
+
+  useEffect(() => {
+    api.iaEstado().then(setIa, () => setIa(null));
+  }, []);
+
+  /**
+   * Pede sugestões à IA e aplica só onde o campo está vazio ou ainda não foi
+   * confirmado por você. Cada valor fica marcado (etiqueta / IA) até você mexer.
+   */
+  async function preencherComIa() {
+    setLendo(true);
+    setErro("");
+    setNotaIa("");
+    try {
+      const { sugestao } = await api.iaClassificar((d.fotos ?? []).map((f) => ({ arquivo: f.arquivo, tipo: f.tipo })));
+      const fotoEtiqueta = (d.fotos ?? []).find((f) => f.tipo === "etiqueta")?.arquivo;
+      let n = 0;
+      setD((x) => {
+        const novo: Rascunho = { ...x, rascunho: true };
+        for (const [k, s] of Object.entries(sugestao)) {
+          if (typeof s === "string" || !s.valor || !s.origem) continue;
+          const atual = x[k as ChaveCampo] as Campo<unknown> | undefined;
+          if (atual && atual.valor !== null && atual.origem === "eu") continue;
+          (novo as Record<string, unknown>)[k] =
+            s.origem === "etiqueta"
+              ? { valor: s.valor, origem: "etiqueta", ...(fotoEtiqueta ? { fonte: fotoEtiqueta } : {}) }
+              : { valor: s.valor, origem: "ia" };
+          n++;
+        }
+        return novo;
+      });
+      const obs = typeof sugestao.observacoes === "string" ? sugestao.observacoes : "";
+      setNotaIa(`${n ? "Campos sugeridos marcados abaixo; confira antes de salvar." : "A IA não identificou nada novo."}${obs ? " " + obs : ""}`);
+    } catch (err) {
+      setErro(err instanceof Error ? err.message : "A IA não respondeu.");
+    } finally {
+      setLendo(false);
+    }
+  }
 
   const c = <K extends ChaveCampo>(k: K) => (d[k] as Campo<unknown> | undefined) ?? vazio();
   /** Mudar um valor à mão o torna "confirmado por você". */
@@ -190,6 +232,20 @@ export function FormPeca({
         <p className="mt-3 text-[12px] opacity-45">
           A foto é reduzida e perde a localização no próprio celular antes de subir. Fica numa pasta privada.
         </p>
+        {fotos.length > 0 && ia?.ligada && (
+          <button
+            type="button"
+            onClick={preencherComIa}
+            disabled={lendo || enviandoFoto}
+            className="mt-4 rounded-full bg-[var(--color-surface)] px-5 py-2.5 text-[14px] transition hover:opacity-80 disabled:opacity-50"
+          >
+            {lendo ? "Lendo as fotos…" : "Preencher com IA"}
+          </button>
+        )}
+        {fotos.length > 0 && ia && !ia.ligada && (
+          <p className="mt-3 text-[12px] opacity-45">IA: {ia.motivo}</p>
+        )}
+        {notaIa && <p className="mt-3 text-[13px] text-amber-700 dark:text-amber-400">{notaIa}</p>}
       </section>
 
       <Secao titulo="A peça">

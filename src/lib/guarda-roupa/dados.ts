@@ -315,6 +315,14 @@ const CHAVES_MEDIDAS = [
   "peCinturaCalcaCm",
   "cinturaOmbroCm",
   "comprimentoPeCm",
+  "ombroCm",
+  "pescocoCm",
+  "bracoComprimentoCm",
+  "bracoCircCm",
+  "mangaCm",
+  "coxaCm",
+  "entrepernaCm",
+  "cinturaCalcaCm",
 ] as const;
 
 /**
@@ -385,7 +393,7 @@ export async function salvarPerfil(e: Record<string, unknown>): Promise<Perfil> 
       const mudou =
         !ultima ||
         nova.calcado !== ultima.calcado ||
-        CHAVES_MEDIDAS.some((k) => nova[k] !== ultima[k]);
+        CHAVES_MEDIDAS.some((k) => (nova[k] ?? null) !== (ultima[k] ?? null));
       if (mudou) p.medidas = [...atual.medidas, nova];
     }
     p.atualizadoEm = agora();

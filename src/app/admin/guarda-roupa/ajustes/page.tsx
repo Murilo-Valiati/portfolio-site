@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "../_componentes/cliente";
 
@@ -9,6 +9,10 @@ export default function Ajustes() {
   const [confirmacao, setConfirmacao] = useState("");
   const [msg, setMsg] = useState("");
   const [msgImport, setMsgImport] = useState("");
+  const [ia, setIa] = useState<Awaited<ReturnType<typeof api.iaEstado>> | null>(null);
+  useEffect(() => {
+    api.iaEstado().then(setIa, () => setIa(null));
+  }, []);
 
   async function importarArquivo(e: React.ChangeEvent<HTMLInputElement>) {
     const arquivo = e.target.files?.[0];
@@ -44,9 +48,16 @@ export default function Ajustes() {
       <section className="mt-12">
         <h2 className="font-[family-name:var(--font-display)] text-[21px] font-medium">Inteligência artificial</h2>
         <p className="mt-3 max-w-prose text-[14px] leading-relaxed opacity-65">
-          Ainda desligada. O cadastro por foto e o consultor chegam nas próximas fases, com escolha do motor por tarefa,
-          consumo do mês e teto de gasto aqui. Nenhum serviço pago é ligado sem você escolher.
+          Cadastro por foto: {ia ? `${ia.motor} (${ia.modelo})` : "carregando…"}.{" "}
+          {ia && (ia.ligada ? "Ligada." : ia.motivo)}
         </p>
+        {ia && (
+          <p className="mt-2 max-w-prose text-[13px] opacity-55">
+            Este mês: {ia.uso.chamadas} {ia.uso.chamadas === 1 ? "leitura" : "leituras"}, cerca de US$ {ia.uso.custoUsd.toFixed(3)} de
+            um teto de US$ {ia.tetoUsd.toFixed(2)}. No teto, a IA para até o mês virar; não há troca para outro serviço.
+            A IA só sugere: nada vira confirmado sem você.
+          </p>
+        )}
       </section>
 
       <section className="mt-12">
